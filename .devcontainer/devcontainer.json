@@ -1,0 +1,39 @@
+{
+    // Basic
+    "name": "PostExample.noVncDesktopLiteFeature Dev Container",
+    "dockerComposeFile": "docker-compose.dev.yml",
+    "service": "workspace",
+    "workspaceFolder": "/home/vscode/postExample.noVncDesktopLiteFeature",
+    // 혹은 다음과 같이 적어도 된다
+    // "workspaceFolder": "/home/vscode/${localWorkspaceFolderBasename}",
+  
+    // Featuring
+    "features": {
+
+      // https://github.com/devcontainers/features/tree/main/src/desktop-lite
+      "ghcr.io/devcontainers/features/desktop-lite:1": {
+        // 기본 설정값들
+        // "version": "latest",
+        // "noVncVersion": "1.2.0",
+        // "password": "password",
+        // "webPort": "6080",
+        // "vncPort": "5901"
+      },
+
+      // https://github.com/devcontainers/features/tree/main/src/node
+      // Puppeteer로 테스트 할 예정이므로 nodejs를 설치
+      "ghcr.io/devcontainers/features/node:1": {}
+    },
+  
+    // Ports
+    // Desktop Lite의 기본 WebSocket 포트를 포워딩
+    "forwardPorts": [
+      6080
+    ],
+    "portsAttributes": {
+      "6080": {
+        "label": "Desktop (noVNC)"
+      }
+    }
+  }
+  
